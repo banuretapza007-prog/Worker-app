@@ -38,7 +38,7 @@
         }
     </script>
 
-    <!-- Google Fonts: Prompt (ตัวอักษรไทยอ่านง่าย คมชัด) -->
+    <!-- Google Fonts: Prompt -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,6 @@
             font-family: 'Prompt', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Custom Scrollbar for Summary Table */
         .custom-scrollbar::-webkit-scrollbar {
             height: 10px;
             width: 8px;
@@ -66,7 +65,6 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #64748b;
         }
-        /* Sticky First Column */
         .sticky-col {
             position: sticky;
             left: 0;
@@ -83,12 +81,9 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
-    <!-- ========================================== -->
-    <!-- TOP HEADER & BIG TWO-PAGE NAVIGATION       -->
-    <!-- ========================================== -->
+    <!-- TOP HEADER & BIG TWO-PAGE NAVIGATION -->
     <header class="bg-brand-800 dark:bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-brand-700/50 dark:border-slate-800">
         <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
-            <!-- Top Title + Dark/Light Toggle -->
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -104,7 +99,6 @@
                 </button>
             </div>
 
-            <!-- Two Huge Tab Buttons -->
             <nav class="grid grid-cols-2 gap-2.5 sm:gap-3" aria-label="เมนูหลัก">
                 <button id="tabBtnEasy" onclick="switchPage('easy')"
                     class="flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-base sm:text-lg font-bold transition-all active:scale-95 bg-white text-brand-800 dark:bg-brand-600 dark:text-white shadow-md">
@@ -120,18 +114,13 @@
         </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- PAGE 1: EASY SENIOR-FRIENDLY CHECK-IN      -->
-    <!-- ========================================== -->
+    <!-- PAGE 1: EASY SENIOR-FRIENDLY CHECK-IN -->
     <main id="pageEasy" class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
-
-        <!-- Date Header Card (Huge & Friendly) -->
         <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 text-center space-y-4">
             <div class="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug" id="easyDateFullThai">
                 กำลังโหลดวันที่...
             </div>
 
-            <!-- Big Day Navigation Buttons -->
             <div class="grid grid-cols-2 gap-3">
                 <button onclick="shiftCheckinDate(-1)"
                     class="min-h-[56px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 text-slate-800 dark:text-slate-100 font-bold text-base sm:text-lg rounded-2xl border border-slate-300 dark:border-slate-700 transition">
@@ -145,7 +134,6 @@
                 </button>
             </div>
 
-            <!-- Back to Today button (Shown only when NOT viewing today) -->
             <div id="backToTodayContainer" class="hidden">
                 <button onclick="goToToday()"
                     class="w-full min-h-[52px] flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-base sm:text-lg rounded-2xl shadow-sm transition">
@@ -154,7 +142,6 @@
                 </button>
             </div>
 
-            <!-- Big Simple Summary Pills -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div class="bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-200 dark:border-emerald-800 rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-emerald-900 dark:text-emerald-200">
                     <i data-lucide="users" class="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
@@ -167,12 +154,8 @@
             </div>
         </section>
 
-        <!-- Worker Cards List (Huge Tap Targets) -->
-        <section id="easyWorkerList" class="space-y-4">
-            <!-- Populated by JS -->
-        </section>
+        <section id="easyWorkerList" class="space-y-4"></section>
 
-        <!-- Big Add Worker Button at Bottom -->
         <section class="pt-2 pb-6">
             <button onclick="openAddWorkerModal()"
                 class="w-full min-h-[64px] bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-slate-800 active:scale-95 text-brand-700 dark:text-brand-400 border-2 border-dashed border-brand-500 rounded-3xl font-bold text-xl flex items-center justify-center gap-2.5 shadow-sm transition">
@@ -182,12 +165,8 @@
         </section>
     </main>
 
-    <!-- ========================================== -->
-    <!-- PAGE 2: FULL DETAILS & PAYROLL SUMMARY     -->
-    <!-- ========================================== -->
+    <!-- PAGE 2: FULL DETAILS & PAYROLL SUMMARY -->
     <main id="pageDetails" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-        <!-- Top Toolbar -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -203,9 +182,7 @@
             </button>
         </div>
 
-        <!-- 1. Top Summary Dashboard Cards -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Hero Card: ยอดสุทธิต้องจ่าย -->
             <div class="lg:col-span-5 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-2xl p-6 shadow-lg flex flex-col justify-between relative overflow-hidden">
                 <div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
                     <i data-lucide="wallet" class="w-36 h-36"></i>
@@ -227,7 +204,6 @@
                 </p>
             </div>
 
-            <!-- Sub Cards Grid -->
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
                     <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-sm mb-2">
@@ -273,7 +249,6 @@
             </div>
         </section>
 
-        <!-- 2. Summary Table Section -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
@@ -290,13 +265,12 @@
                     </p>
                 </div>
 
-                <!-- Range Filter Controls -->
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="rangeFilterSelect" onchange="handleRangeFilterChange()"
                         class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-800 dark:text-slate-100 focus:border-brand-500 outline-none">
-                        <option value="7days" selected>7 วันล่าสุด</option>
+                        <option value="7days">7 วันล่าสุด</option>
                         <option value="15days">15 วันล่าสุด</option>
-                        <option value="thisMonth">เดือนนี้</option>
+                        <option value="thisMonth" selected>งวดคาบเกี่ยว (26 - 10)</option>
                         <option value="custom">กำหนดช่วงวันเอง</option>
                     </select>
 
@@ -310,7 +284,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons Bar -->
             <div class="px-4 sm:px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
                 <button onclick="copyLineSummary()" class="flex items-center gap-1.5 bg-[#06C755] hover:bg-[#05b34c] active:scale-95 text-white text-sm font-medium px-4 py-2 rounded-xl transition shadow-sm">
                     <i data-lucide="message-square-share" class="w-4 h-4"></i>
@@ -327,7 +300,6 @@
                 </button>
             </div>
 
-            <!-- Responsive Horizontal Summary Table -->
             <div class="overflow-x-auto custom-scrollbar">
                 <table class="w-full text-sm text-left border-collapse">
                     <thead id="summaryTableHead" class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-700"></thead>
@@ -337,7 +309,6 @@
             </div>
         </section>
 
-        <!-- 3. Daily OT / Notes Detail Panel -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -359,18 +330,13 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
         <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             ข้อมูลทั้งหมดบันทึกอัตโนมัติอยู่ในเครื่องของคุณ ไม่หายเมื่อปิดหน้าแอป
         </div>
     </footer>
 
-    <!-- ========================================== -->
-    <!-- MODALS                                     -->
-    <!-- ========================================== -->
-
-    <!-- Modal: Simple Large Advance Withdrawal Popup (For Page 1) -->
+    <!-- MODALS -->
     <div id="advanceModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="bg-orange-500 dark:bg-orange-600 text-white px-6 py-4 flex items-center justify-between">
@@ -383,7 +349,6 @@
                 </button>
             </div>
             <div class="p-6 space-y-5">
-                <!-- Quick Tap Preset Amount Buttons -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">แตะเลือกจำนวนเงินด่วน:</label>
                     <div class="grid grid-cols-3 gap-2.5">
@@ -394,15 +359,11 @@
                         <button type="button" onclick="setAdvanceInput(1000)" class="min-h-[54px] col-span-2 bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">1,000 บาท</button>
                     </div>
                 </div>
-
-                <!-- Big Number Input -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-1.5">หรือพิมพ์จำนวนเงินเอง (บาท):</label>
                     <input type="number" id="advanceAmountInput" min="0" inputmode="numeric" placeholder="0"
                         class="w-full text-center text-3xl font-bold py-3 px-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-orange-500 outline-none text-orange-600 dark:text-orange-400">
                 </div>
-
-                <!-- Action Buttons -->
                 <div class="grid grid-cols-2 gap-3 pt-1">
                     <button type="button" onclick="clearAdvanceAmount()"
                         class="min-h-[56px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-lg rounded-2xl transition">
@@ -417,7 +378,6 @@
         </div>
     </div>
 
-    <!-- Modal: Add Worker -->
     <div id="addWorkerModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="bg-brand-700 text-white px-6 py-4 flex items-center justify-between">
@@ -448,7 +408,6 @@
         </div>
     </div>
 
-    <!-- Modal: Quick Edit Cell (From Summary Table Click) -->
     <div id="quickEditModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800">
@@ -491,7 +450,6 @@
         </div>
     </div>
 
-    <!-- Modal: Manage Workers (Edit / Delete) -->
     <div id="manageWorkersModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800">
@@ -515,7 +473,6 @@
         </div>
     </div>
 
-    <!-- Modal: Confirm Reset Billing Cycle -->
     <div id="resetCycleModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-xl overflow-hidden p-6 text-center border border-slate-200 dark:border-slate-800">
             <div class="w-14 h-14 bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -539,7 +496,6 @@
         </div>
     </div>
 
-    <!-- Modal: Confirm Delete Worker -->
     <div id="deleteWorkerModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full shadow-xl p-6 text-center border border-slate-200 dark:border-slate-800">
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">ลบรายชื่อคนงาน?</h3>
@@ -551,7 +507,6 @@
         </div>
     </div>
 
-    <!-- Gentle Toast Notification -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-brand-700 text-white px-6 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 text-lg font-bold whitespace-nowrap border border-brand-500/40">
             <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-100"></i>
@@ -560,10 +515,19 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. Theme Management (Default: Dark Mode)
-        // ==========================================
         const STORAGE_KEY_THEME = 'worker_payroll_theme_v1';
+        const STORAGE_KEY_WORKERS = 'worker_payroll_workers_v2';
+        const STORAGE_KEY_RECORDS = 'worker_payroll_records_v2';
+        const STORAGE_KEY_SEEDED = 'worker_payroll_seeded_v2';
+
+        let workers = [];
+        let records = {};
+        let selectedDate = getTodayStr();
+        let currentPage = 'easy';
+
+        let activeAdvanceWorkerId = null;
+        let quickEditContext = { date: null, workerId: null, status: 0 };
+        let workerIdToDelete = null;
 
         function initTheme() {
             const saved = localStorage.getItem(STORAGE_KEY_THEME);
@@ -593,22 +557,6 @@
             lucide.createIcons();
         }
 
-        // ==========================================
-        // 2. State Management & LocalStorage
-        // ==========================================
-        const STORAGE_KEY_WORKERS = 'worker_payroll_workers_v2';
-        const STORAGE_KEY_RECORDS = 'worker_payroll_records_v2';
-
-        let workers = [];
-        let records = {}; // { "YYYY-MM-DD": { workerId: { status: 0|0.5|1, ot: 0, advance: 0, note: "" } } }
-        let selectedDate = getTodayStr();
-        let currentPage = 'easy'; // 'easy' | 'details'
-
-        // Modal context state
-        let activeAdvanceWorkerId = null;
-        let quickEditContext = { date: null, workerId: null, status: 0 };
-        let workerIdToDelete = null;
-
         function getTodayStr() {
             return toDateStr(new Date());
         }
@@ -620,9 +568,16 @@
             return `${year}-${month}-${day}`;
         }
 
-        function formatThaiDateFull(dateStr) {
+        function parseLocalDate(dateStr) {
             const [y, m, d] = dateStr.split('-').map(Number);
-            const dateObj = new Date(y, m - 1, d);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatThaiDateFull(dateStr) {
+            const dateObj = parseLocalDate(dateStr);
+            const y = dateObj.getFullYear();
+            const m = dateObj.getMonth() + 1;
+            const d = dateObj.getDate();
             const days = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
             const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
             return `${days[dateObj.getDay()]}ที่ ${d} ${months[m - 1]} ${y + 543}`;
@@ -645,8 +600,8 @@
                 workers = savedWorkers ? JSON.parse(savedWorkers) : [];
                 records = savedRecords ? JSON.parse(savedRecords) : {};
 
-                // Seed 3 sample Thai workers on first visit
-                if (workers.length === 0 && Object.keys(records).length === 0) {
+                const alreadySeeded = localStorage.getItem(STORAGE_KEY_SEEDED) === '1';
+                if (workers.length === 0 && Object.keys(records).length === 0 && !alreadySeeded) {
                     const today = new Date();
                     const d0 = toDateStr(today);
                     const d1 = new Date(today); d1.setDate(today.getDate() - 1);
@@ -674,6 +629,7 @@
                         'w2': { status: 0.5, ot: 0, advance: 0, note: '' },
                         'w3': { status: 0, ot: 0, advance: 0, note: '' }
                     };
+                    localStorage.setItem(STORAGE_KEY_SEEDED, '1');
                     saveData();
                 }
             } catch (e) {
@@ -700,19 +656,18 @@
         }
 
         function updateRecord(dateStr, workerId, field, value, showToastMsg = false) {
+            if (!dateStr) return;
             if (!records[dateStr]) records[dateStr] = {};
             if (!records[dateStr][workerId]) {
                 records[dateStr][workerId] = { status: 0, ot: 0, advance: 0, note: '' };
             }
             records[dateStr][workerId][field] = value;
+            localStorage.setItem(STORAGE_KEY_SEEDED, '1');
             saveData();
             renderAll();
             if (showToastMsg) showToast(showToastMsg);
         }
 
-        // ==========================================
-        // 3. Navigation Between Page 1 & Page 2
-        // ==========================================
         function switchPage(page) {
             currentPage = page;
             const pEasy = document.getElementById('pageEasy');
@@ -738,9 +693,6 @@
             renderAll();
         }
 
-        // ==========================================
-        // 4. Date Range Utilities
-        // ==========================================
         function getDateRangeArray() {
             const filterType = document.getElementById('rangeFilterSelect').value;
             const today = new Date();
@@ -755,19 +707,20 @@
                 startDate = new Date(today);
                 startDate.setDate(today.getDate() - 14);
             } else if (filterType === 'thisMonth') {
-                startDate = new Date(today.getFullYear(), today.getMonth(), 1);
-                endDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                startDate = new Date(today.getFullYear(), today.getMonth() - 1, 26);
+                endDate = new Date(today.getFullYear(), today.getMonth() + 1, 10);
             } else {
                 const sInput = document.getElementById('filterStartDate').value;
                 const eInput = document.getElementById('filterEndDate').value;
-                startDate = sInput ? new Date(sInput) : new Date(today.getFullYear(), today.getMonth(), 1);
-                endDate = eInput ? new Date(eInput) : new Date(today);
+                startDate = sInput ? parseLocalDate(sInput) : new Date(today.getFullYear(), today.getMonth(), 1);
+                endDate = eInput ? parseLocalDate(eInput) : new Date(today.getFullYear(), today.getMonth(), today.getDate() + 10);
             }
 
             const dates = [];
-            let current = new Date(startDate);
+            let current = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+            const end = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
             let count = 0;
-            while (current <= endDate && count < 62) {
+            while (current <= end && count < 120) {
                 dates.push(toDateStr(current));
                 current.setDate(current.getDate() + 1);
                 count++;
@@ -782,8 +735,10 @@
                 customDiv.classList.remove('hidden');
                 if (!document.getElementById('filterStartDate').value) {
                     const now = new Date();
+                    const endFuture = new Date(now);
+                    endFuture.setDate(now.getDate() + 10);
                     document.getElementById('filterStartDate').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
-                    document.getElementById('filterEndDate').value = getTodayStr();
+                    document.getElementById('filterEndDate').value = toDateStr(endFuture);
                 }
             } else {
                 customDiv.classList.add('hidden');
@@ -791,9 +746,6 @@
             renderAll();
         }
 
-        // ==========================================
-        // 5. Render All
-        // ==========================================
         function renderAll() {
             renderPageEasy();
             const dates = getDateRangeArray();
@@ -803,16 +755,12 @@
             lucide.createIcons();
         }
 
-        // --- PAGE 1 RENDERER (Senior-friendly) ---
         function renderPageEasy() {
             document.getElementById('easyDateFullThai').innerText = formatThaiDateFull(selectedDate);
 
             const backBtn = document.getElementById('backToTodayContainer');
-            if (selectedDate !== getTodayStr()) {
-                backBtn.classList.remove('hidden');
-            } else {
-                backBtn.classList.add('hidden');
-            }
+            if (selectedDate !== getTodayStr()) backBtn.classList.remove('hidden');
+            else backBtn.classList.add('hidden');
 
             let presentCount = 0;
             let todayAdvanceTotal = 0;
@@ -891,10 +839,8 @@
             }).join('');
         }
 
-        // --- PAGE 2 RENDERERS ---
         function renderDashboard(dates) {
             let totalGross = 0, totalAdvance = 0, totalWorkDays = 0;
-
             workers.forEach(w => {
                 dates.forEach(d => {
                     const r = getRecord(d, w.id);
@@ -1058,12 +1004,8 @@
             }).join('');
         }
 
-        // ==========================================
-        // 6. Actions & Modals
-        // ==========================================
         function shiftCheckinDate(offset) {
-            const [y, m, d] = selectedDate.split('-').map(Number);
-            const dt = new Date(y, m - 1, d);
+            const dt = parseLocalDate(selectedDate);
             dt.setDate(dt.getDate() + offset);
             selectedDate = toDateStr(dt);
             renderAll();
@@ -1082,7 +1024,6 @@
             renderAll();
         }
 
-        // --- Simple Advance Modal (Page 1) ---
         function openAdvanceModal(workerId) {
             activeAdvanceWorkerId = workerId;
             const w = workers.find(x => x.id === workerId);
@@ -1108,10 +1049,10 @@
             if (!activeAdvanceWorkerId) return;
             const amt = Number(document.getElementById('advanceAmountInput').value) || 0;
             updateRecord(selectedDate, activeAdvanceWorkerId, 'advance', amt, 'บันทึกแล้ว ✓');
+            activeAdvanceWorkerId = null;
             closeModal('advanceModal');
         }
 
-        // --- Add Worker Modal ---
         function openAddWorkerModal() {
             document.getElementById('newWorkerName').value = '';
             document.getElementById('newWorkerWage').value = '';
@@ -1126,13 +1067,13 @@
             const wage = Number(document.getElementById('newWorkerWage').value) || 0;
             if (!name) return;
             workers.push({ id: 'w_' + Date.now(), name, wage });
+            localStorage.setItem(STORAGE_KEY_SEEDED, '1');
             saveData();
             closeModal('addWorkerModal');
             renderAll();
             showToast('บันทึกแล้ว ✓');
         }
 
-        // --- Quick Edit Modal (from Summary Table Click) ---
         function openQuickEditModal(dateStr, workerId) {
             const w = workers.find(x => x.id === workerId);
             if (!w) return;
@@ -1169,13 +1110,13 @@
                 advance: Number(document.getElementById('qeAdvanceInput').value) || 0,
                 note: document.getElementById('qeNoteInput').value.trim()
             };
+            localStorage.setItem(STORAGE_KEY_SEEDED, '1');
             saveData();
             closeModal('quickEditModal');
             renderAll();
             showToast('บันทึกแล้ว ✓');
         }
 
-        // --- Manage Workers Modal ---
         function openManageWorkersModal() {
             const list = document.getElementById('manageWorkersList');
             if (workers.length === 0) {
@@ -1218,6 +1159,7 @@
             document.getElementById('deleteWorkerText').innerText = `คุณต้องการลบ "${name}" ออกจากรายชื่อใช่หรือไม่?`;
             document.getElementById('confirmDeleteWorkerBtn').onclick = () => {
                 workers = workers.filter(x => x.id !== workerIdToDelete);
+                localStorage.setItem(STORAGE_KEY_SEEDED, '1');
                 saveData();
                 closeModal('deleteWorkerModal');
                 openManageWorkersModal();
@@ -1227,7 +1169,6 @@
             document.getElementById('deleteWorkerModal').classList.remove('hidden');
         }
 
-        // --- LINE Copy, CSV Export, Reset ---
         function copyLineSummary() {
             const dates = getDateRangeArray();
             if (workers.length === 0) return showToast('ไม่มีข้อมูลสำหรับคัดลอก');
@@ -1251,6 +1192,16 @@
             });
             text += `------------------------\n💵 ยอดต้องจ่ายทั้งหมด: ${formatNumber(grandNet)} บาท`;
 
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('คัดลอกสรุปส่ง LINE แล้ว ✓');
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
             const ta = document.createElement('textarea');
             ta.value = text;
             document.body.appendChild(ta);
@@ -1267,7 +1218,7 @@
         function exportToCSV() {
             const dates = getDateRangeArray();
             if (workers.length === 0) return showToast('ไม่มีข้อมูลสำหรับส่งออก');
-            let csv = '\uFEFF'; // UTF-8 BOM for Thai support in Excel
+            let csv = '\uFEFF';
             const headers = ['ชื่อคนงาน', 'ค่าแรงต่อวัน', ...dates.map(d => formatThaiDateShort(d)), 'รวมวันทำงาน', 'ค่าแรงรวม', 'OT รวม', 'เบิกรวม', 'คงเหลือสุทธิ'];
             csv += headers.map(h => `"${h}"`).join(',') + '\n';
 
@@ -1302,8 +1253,23 @@
         }
 
         function openResetCycleModal() { document.getElementById('resetCycleModal').classList.remove('hidden'); }
-        function executeResetRecordsOnly() { records = {}; saveData(); closeModal('resetCycleModal'); renderAll(); showToast('ล้างประวัติเรียบร้อยแล้ว ✓'); }
-        function executeResetAll() { workers = []; records = {}; saveData(); closeModal('resetCycleModal'); renderAll(); showToast('ล้างข้อมูลทั้งหมดแล้ว'); }
+        function executeResetRecordsOnly() {
+            records = {};
+            localStorage.setItem(STORAGE_KEY_SEEDED, '1');
+            saveData();
+            closeModal('resetCycleModal');
+            renderAll();
+            showToast('ล้างประวัติเรียบร้อยแล้ว ✓');
+        }
+        function executeResetAll() {
+            workers = [];
+            records = {};
+            localStorage.setItem(STORAGE_KEY_SEEDED, '1');
+            saveData();
+            closeModal('resetCycleModal');
+            renderAll();
+            showToast('ล้างข้อมูลทั้งหมดแล้ว');
+        }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         let toastTimer;
@@ -1320,7 +1286,6 @@
             return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
 
-        // Initialize App on Load
         window.onload = function() {
             initTheme();
             loadData();
@@ -1328,7 +1293,6 @@
         };
     </script>
 
-    <!-- Service Worker Registration for PWA -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
