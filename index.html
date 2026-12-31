@@ -1,93 +1,119 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบบันทึกเวลาทำงานและค่าแรงคนงาน</title>
-    <!-- Tailwind CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <title>เช็คชื่อคนงานและค่าแรง</title>
+
+    <!-- PWA Manifest & App Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt (ตัวอักษรไทยอ่านง่าย คมชัด) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-            background-color: #f3f4f6;
-            color: #111827;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Custom scrollbar for summary table */
-        .custom-scrollbar::-webkit-scrollbar {
-            height: 10px;
-            width: 8px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Sticky first column for horizontal scroll table */
-        .sticky-col {
-            position: sticky;
-            left: 0;
-            background-color: white;
-            z-index: 10;
-            box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.1);
-        }
-        .sticky-col-header {
-            position: sticky;
-            left: 0;
-            background-color: #f8fafc;
-            z-index: 20;
-            box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.1);
-        }
-    </style>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
                         }
                     }
                 }
             }
         }
     </script>
+
+    <!-- Google Fonts: Prompt (ตัวอักษรไทยอ่านง่าย คมชัด) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom Scrollbar for Summary Table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 10px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Sticky First Column */
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.15);
+        }
+        .sticky-col-header {
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.15);
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
     <!-- ========================================== -->
-    <!-- BIG, CLEAR TWO-PAGE TOP NAVIGATION BAR     -->
+    <!-- TOP HEADER & BIG TWO-PAGE NAVIGATION       -->
     <!-- ========================================== -->
-    <header class="bg-brand-800 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
-            <!-- Two Big Tab Buttons -->
-            <nav class="grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="เมนูหลัก">
-                <button id="tabBtnEasy" onclick="switchPage('easy')" 
-                    class="flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-white text-brand-800 shadow-md ring-2 ring-white">
-                    <i data-lucide="check-circle-2" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0"></i>
+    <header class="bg-brand-800 dark:bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-brand-700/50 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+            <!-- Top Title + Dark/Light Toggle -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="hard-hat" class="w-5 h-5 text-amber-300"></i>
+                    </div>
+                    <span class="font-bold text-base sm:text-lg tracking-tight truncate">เช็คชื่อคนงานและค่าแรง</span>
+                </div>
+                <button id="themeToggleBtn" onclick="toggleTheme()"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-sm font-medium transition shrink-0"
+                    aria-label="สลับโหมดมืด/สว่าง">
+                    <i id="themeIcon" data-lucide="sun" class="w-4 h-4 text-amber-300"></i>
+                    <span id="themeLabel">โหมดสว่าง</span>
+                </button>
+            </div>
+
+            <!-- Two Huge Tab Buttons -->
+            <nav class="grid grid-cols-2 gap-2.5 sm:gap-3" aria-label="เมนูหลัก">
+                <button id="tabBtnEasy" onclick="switchPage('easy')"
+                    class="flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-base sm:text-lg font-bold transition-all active:scale-95 bg-white text-brand-800 dark:bg-brand-600 dark:text-white shadow-md">
+                    <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0"></i>
                     <span>เช็คชื่อวันนี้</span>
                 </button>
-                <button id="tabBtnDetails" onclick="switchPage('details')" 
-                    class="flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-brand-900/60 text-brand-100 hover:bg-brand-900 border border-white/20">
-                    <i data-lucide="bar-chart-3" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0"></i>
+                <button id="tabBtnDetails" onclick="switchPage('details')"
+                    class="flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-base sm:text-lg font-bold transition-all active:scale-95 bg-brand-900/60 dark:bg-slate-800 text-brand-100 dark:text-slate-300 hover:bg-brand-900 dark:hover:bg-slate-700 border border-white/15">
+                    <i data-lucide="bar-chart-3" class="w-6 h-6 shrink-0"></i>
                     <span>สรุปยอด / รายละเอียด</span>
                 </button>
             </nav>
@@ -100,20 +126,20 @@
     <main id="pageEasy" class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
 
         <!-- Date Header Card (Huge & Friendly) -->
-        <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-gray-200 text-center space-y-4">
-            <div class="text-xl sm:text-3xl font-bold text-gray-900 leading-snug" id="easyDateFullThai">
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 text-center space-y-4">
+            <div class="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug" id="easyDateFullThai">
                 กำลังโหลดวันที่...
             </div>
 
             <!-- Big Day Navigation Buttons -->
             <div class="grid grid-cols-2 gap-3">
-                <button onclick="shiftCheckinDate(-1)" 
-                    class="min-h-[56px] flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 active:scale-95 text-gray-800 font-bold text-base sm:text-lg rounded-2xl border border-gray-300 transition">
+                <button onclick="shiftCheckinDate(-1)"
+                    class="min-h-[56px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 text-slate-800 dark:text-slate-100 font-bold text-base sm:text-lg rounded-2xl border border-slate-300 dark:border-slate-700 transition">
                     <i data-lucide="chevron-left" class="w-6 h-6"></i>
                     <span>วันก่อน</span>
                 </button>
-                <button onclick="shiftCheckinDate(1)" 
-                    class="min-h-[56px] flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 active:scale-95 text-gray-800 font-bold text-base sm:text-lg rounded-2xl border border-gray-300 transition">
+                <button onclick="shiftCheckinDate(1)"
+                    class="min-h-[56px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 text-slate-800 dark:text-slate-100 font-bold text-base sm:text-lg rounded-2xl border border-slate-300 dark:border-slate-700 transition">
                     <span>วันถัดไป</span>
                     <i data-lucide="chevron-right" class="w-6 h-6"></i>
                 </button>
@@ -121,21 +147,21 @@
 
             <!-- Back to Today button (Shown only when NOT viewing today) -->
             <div id="backToTodayContainer" class="hidden">
-                <button onclick="goToToday()" 
+                <button onclick="goToToday()"
                     class="w-full min-h-[52px] flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-base sm:text-lg rounded-2xl shadow-sm transition">
                     <i data-lucide="calendar-check" class="w-5 h-5"></i>
                     <span>กลับมาวันนี้</span>
                 </button>
             </div>
 
-            <!-- Big Simple Summary Pill -->
+            <!-- Big Simple Summary Pills -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-emerald-900">
-                    <i data-lucide="users" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+                <div class="bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-200 dark:border-emerald-800 rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-emerald-900 dark:text-emerald-200">
+                    <i data-lucide="users" class="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
                     <span class="text-lg sm:text-xl font-bold" id="easyPresentSummary">มาทำงานวันนี้ 0 / 0 คน</span>
                 </div>
-                <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-orange-900">
-                    <i data-lucide="banknote" class="w-6 h-6 text-orange-600 shrink-0"></i>
+                <div class="bg-orange-50 dark:bg-orange-950/50 border-2 border-orange-200 dark:border-orange-800 rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-orange-900 dark:text-orange-200">
+                    <i data-lucide="banknote" class="w-6 h-6 text-orange-600 dark:text-orange-400 shrink-0"></i>
                     <span class="text-lg sm:text-xl font-bold" id="easyAdvanceSummary">เบิกเงินวันนี้ ฿0</span>
                 </div>
             </div>
@@ -146,12 +172,12 @@
             <!-- Populated by JS -->
         </section>
 
-        <!-- Single Friendly Add Worker Button at Bottom -->
+        <!-- Big Add Worker Button at Bottom -->
         <section class="pt-2 pb-6">
-            <button onclick="openAddWorkerModal()" 
-                class="w-full min-h-[64px] bg-white hover:bg-brand-50 active:scale-95 text-brand-800 border-2 border-dashed border-brand-500 rounded-3xl font-bold text-xl flex items-center justify-center gap-2.5 shadow-sm transition">
+            <button onclick="openAddWorkerModal()"
+                class="w-full min-h-[64px] bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-slate-800 active:scale-95 text-brand-700 dark:text-brand-400 border-2 border-dashed border-brand-500 rounded-3xl font-bold text-xl flex items-center justify-center gap-2.5 shadow-sm transition">
                 <i data-lucide="user-plus" class="w-7 h-7"></i>
-                <span>+ เพิ่มชื่อคนงานใหม่</span>
+                <span>+ เพิ่มคนงานใหม่</span>
             </button>
         </section>
     </main>
@@ -161,17 +187,17 @@
     <!-- ========================================== -->
     <main id="pageDetails" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Top Toolbar for Page 2 -->
+        <!-- Top Toolbar -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <i data-lucide="clipboard-list" class="w-6 h-6 text-brand-600"></i>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="clipboard-list" class="w-6 h-6 text-brand-600 dark:text-brand-400"></i>
                     สรุปยอดค่าแรงและรายละเอียด
                 </h1>
-                <p class="text-sm text-gray-500">ตรวจสอบยอดจ่ายรวม จัดการคนงาน แก้ไข OT/หมายเหตุ และส่งออกข้อมูล</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">ตรวจสอบยอดจ่ายรวม จัดการคนงาน แก้ไข OT/หมายเหตุ และส่งออกข้อมูล</p>
             </div>
-            <button onclick="openManageWorkersModal()" 
-                class="flex items-center gap-2 bg-gray-900 hover:bg-gray-800 active:scale-95 text-white font-medium px-4 py-2.5 rounded-xl text-sm shadow-sm transition">
+            <button onclick="openManageWorkersModal()"
+                class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-700 active:scale-95 text-white font-medium px-4 py-2.5 rounded-xl text-sm shadow-sm transition">
                 <i data-lucide="users" class="w-4 h-4"></i>
                 <span>จัดการคนงาน</span>
             </button>
@@ -203,71 +229,71 @@
 
             <!-- Sub Cards Grid -->
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-gray-500 text-sm mb-2">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-sm mb-2">
                         <span>ค่าแรงรวม + OT</span>
-                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <div class="p-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-xl">
                             <i data-lucide="trending-up" class="w-4 h-4"></i>
                         </div>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-gray-800" id="totalGrossPayDisplay">0 ฿</div>
-                        <div class="text-xs text-gray-400 mt-1" id="totalWorkDaysDisplay">รวม 0 วันทำงาน</div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white" id="totalGrossPayDisplay">0 ฿</div>
+                        <div class="text-xs text-slate-400 mt-1" id="totalWorkDaysDisplay">รวม 0 วันทำงาน</div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-gray-500 text-sm mb-2">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-sm mb-2">
                         <span>ยอดเบิกล่วงหน้ารวม</span>
-                        <div class="p-2 bg-orange-50 text-orange-600 rounded-xl">
+                        <div class="p-2 bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 rounded-xl">
                             <i data-lucide="hand-coins" class="w-4 h-4"></i>
                         </div>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-orange-600" id="totalAdvanceDisplay">0 ฿</div>
-                        <div class="text-xs text-gray-400 mt-1">หักลบจากค่าแรงแล้ว</div>
+                        <div class="text-2xl font-bold text-orange-600 dark:text-orange-400" id="totalAdvanceDisplay">0 ฿</div>
+                        <div class="text-xs text-slate-400 mt-1">หักลบจากค่าแรงแล้ว</div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-gray-500 text-sm mb-2">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-sm mb-2">
                         <span>มาทำงาน (วันที่เลือก)</span>
-                        <div class="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                        <div class="p-2 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-xl">
                             <i data-lucide="user-check" class="w-4 h-4"></i>
                         </div>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-gray-800">
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">
                             <span id="presentTodayDisplay">0</span>
-                            <span class="text-base font-normal text-gray-400">/ <span id="totalWorkersDisplay">0</span> คน</span>
+                            <span class="text-base font-normal text-slate-400">/ <span id="totalWorkersDisplay">0</span> คน</span>
                         </div>
-                        <div class="text-xs text-gray-400 mt-1" id="selectedDateBadge">วันนี้</div>
+                        <div class="text-xs text-slate-400 mt-1" id="selectedDateBadge">วันนี้</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 2. Summary Table Section -->
-        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <i data-lucide="table-properties" class="w-5 h-5 text-brand-600"></i>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="table-properties" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
                         ตารางสรุปการทำงานและยอดเงิน
                     </h2>
-                    <p class="text-xs text-gray-500 mt-0.5">
-                        กดที่ช่องวันใดก็ได้เพื่อแก้ไข OT / เบิกเงิน / หมายเหตุ • 
-                        <span class="text-emerald-600 font-bold">✓</span> มา, 
-                        <span class="text-amber-600 font-bold">½</span> ครึ่งวัน, 
-                        <span class="text-gray-400 font-bold">ข</span> ขาด,
-                        <span class="text-orange-600 font-bold">-200</span> เบิกเงิน
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        กดที่ช่องวันใดก็ได้เพื่อแก้ไข OT / เบิกเงิน / หมายเหตุ •
+                        <span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> มา,
+                        <span class="text-amber-600 dark:text-amber-400 font-bold">½</span> ครึ่งวัน,
+                        <span class="text-slate-400 font-bold">ข</span> ขาด,
+                        <span class="text-orange-600 dark:text-orange-400 font-bold">-200</span> เบิกเงิน
                     </p>
                 </div>
 
                 <!-- Range Filter Controls -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <select id="rangeFilterSelect" onchange="handleRangeFilterChange()" 
-                        class="px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-sm font-medium text-gray-700 focus:border-brand-500 outline-none">
+                    <select id="rangeFilterSelect" onchange="handleRangeFilterChange()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-800 dark:text-slate-100 focus:border-brand-500 outline-none">
                         <option value="7days" selected>7 วันล่าสุด</option>
                         <option value="15days">15 วันล่าสุด</option>
                         <option value="thisMonth">เดือนนี้</option>
@@ -275,25 +301,27 @@
                     </select>
 
                     <div id="customRangeInputs" class="hidden flex items-center gap-2">
-                        <input type="date" id="filterStartDate" onchange="renderAll()" class="px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs">
-                        <span class="text-gray-400 text-xs">ถึง</span>
-                        <input type="date" id="filterEndDate" onchange="renderAll()" class="px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs">
+                        <input type="date" id="filterStartDate" onchange="renderAll()"
+                            class="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs">
+                        <span class="text-slate-400 text-xs">ถึง</span>
+                        <input type="date" id="filterEndDate" onchange="renderAll()"
+                            class="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs">
                     </div>
                 </div>
             </div>
 
             <!-- Action Buttons Bar -->
-            <div class="px-4 sm:px-5 py-3 bg-gray-50/70 border-b border-gray-100 flex flex-wrap gap-2">
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
                 <button onclick="copyLineSummary()" class="flex items-center gap-1.5 bg-[#06C755] hover:bg-[#05b34c] active:scale-95 text-white text-sm font-medium px-4 py-2 rounded-xl transition shadow-sm">
                     <i data-lucide="message-square-share" class="w-4 h-4"></i>
                     คัดลอกสรุปส่ง LINE
                 </button>
-                <button onclick="exportToCSV()" class="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-900 active:scale-95 text-white text-sm font-medium px-4 py-2 rounded-xl transition shadow-sm">
+                <button onclick="exportToCSV()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 active:scale-95 text-white text-sm font-medium px-4 py-2 rounded-xl transition shadow-sm">
                     <i data-lucide="download" class="w-4 h-4"></i>
                     ส่งออก Excel (CSV)
                 </button>
                 <div class="flex-1"></div>
-                <button onclick="openResetCycleModal()" class="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-sm font-medium px-4 py-2 rounded-xl transition">
+                <button onclick="openResetCycleModal()" class="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/50 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 text-sm font-medium px-4 py-2 rounded-xl transition">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     ล้างรอบบิล
                 </button>
@@ -302,39 +330,39 @@
             <!-- Responsive Horizontal Summary Table -->
             <div class="overflow-x-auto custom-scrollbar">
                 <table class="w-full text-sm text-left border-collapse">
-                    <thead id="summaryTableHead" class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-gray-200"></thead>
-                    <tbody id="summaryTableBody" class="divide-y divide-gray-100"></tbody>
-                    <tfoot id="summaryTableFoot" class="bg-brand-50/70 font-bold text-gray-800 border-t-2 border-brand-200"></tfoot>
+                    <thead id="summaryTableHead" class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-700"></thead>
+                    <tbody id="summaryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    <tfoot id="summaryTableFoot" class="bg-brand-50/80 dark:bg-brand-950/50 font-bold text-slate-900 dark:text-white border-t-2 border-brand-200 dark:border-brand-800"></tfoot>
                 </table>
             </div>
         </section>
 
-        <!-- 3. Daily OT / Notes Detail Panel (For Selected Date) -->
-        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-gray-100 bg-gray-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- 3. Daily OT / Notes Detail Panel -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <i data-lucide="edit-3" class="w-5 h-5 text-brand-600"></i>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="edit-3" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
                         แก้ไขรายละเอียดรายวัน (OT / เบิกเงิน / หมายเหตุ)
                     </h2>
-                    <p class="text-xs text-gray-500 mt-0.5">เลือกวันที่ต้องการแก้ไขข้อมูลเพิ่มเติมของคนงานแต่ละคน</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">เลือกวันที่ต้องการแก้ไขข้อมูลเพิ่มเติมของคนงานแต่ละคน</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <input type="date" id="checkinDateInput" onchange="handleCheckinDateChange()" 
-                        class="px-3 py-2 rounded-xl bg-white border border-gray-200 text-sm font-semibold text-gray-700 focus:border-brand-500 outline-none">
-                    <button onclick="goToToday()" class="px-3 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-semibold transition">
+                    <input type="date" id="checkinDateInput" onchange="handleCheckinDateChange()"
+                        class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-100 focus:border-brand-500 outline-none">
+                    <button onclick="goToToday()" class="px-3 py-2 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-800 dark:text-brand-300 hover:bg-brand-200 dark:hover:bg-brand-800 text-xs font-semibold transition">
                         วันนี้
                     </button>
                 </div>
             </div>
-            <div id="dailyDetailEditorList" class="divide-y divide-gray-100"></div>
+            <div id="dailyDetailEditorList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 py-4 mt-auto">
-        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-gray-500">
-            ข้อมูลทั้งหมดบันทึกอัตโนมัติอยู่ในเครื่องของคุณ ไม่หายเมื่อปิดหน้าเว็บ
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            ข้อมูลทั้งหมดบันทึกอัตโนมัติอยู่ในเครื่องของคุณ ไม่หายเมื่อปิดหน้าแอป
         </div>
     </footer>
 
@@ -343,9 +371,9 @@
     <!-- ========================================== -->
 
     <!-- Modal: Simple Large Advance Withdrawal Popup (For Page 1) -->
-    <div id="advanceModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
-            <div class="bg-orange-500 text-white px-6 py-4 flex items-center justify-between">
+    <div id="advanceModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="bg-orange-500 dark:bg-orange-600 text-white px-6 py-4 flex items-center justify-between">
                 <div>
                     <h3 class="text-xl font-bold" id="advanceModalWorkerName">เบิกเงิน</h3>
                     <p class="text-sm text-orange-100" id="advanceModalDateLabel">วันนี้</p>
@@ -357,30 +385,30 @@
             <div class="p-6 space-y-5">
                 <!-- Quick Tap Preset Amount Buttons -->
                 <div>
-                    <label class="block text-sm font-semibold text-gray-600 mb-2">แตะเลือกจำนวนเงินด่วน:</label>
+                    <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">แตะเลือกจำนวนเงินด่วน:</label>
                     <div class="grid grid-cols-3 gap-2.5">
-                        <button type="button" onclick="setAdvanceInput(100)" class="min-h-[54px] bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-200 rounded-2xl text-xl font-bold transition">100</button>
-                        <button type="button" onclick="setAdvanceInput(200)" class="min-h-[54px] bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-200 rounded-2xl text-xl font-bold transition">200</button>
-                        <button type="button" onclick="setAdvanceInput(300)" class="min-h-[54px] bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-200 rounded-2xl text-xl font-bold transition">300</button>
-                        <button type="button" onclick="setAdvanceInput(500)" class="min-h-[54px] bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-200 rounded-2xl text-xl font-bold transition">500</button>
-                        <button type="button" onclick="setAdvanceInput(1000)" class="min-h-[54px] col-span-2 bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-200 rounded-2xl text-xl font-bold transition">1,000 บาท</button>
+                        <button type="button" onclick="setAdvanceInput(100)" class="min-h-[54px] bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">100</button>
+                        <button type="button" onclick="setAdvanceInput(200)" class="min-h-[54px] bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">200</button>
+                        <button type="button" onclick="setAdvanceInput(300)" class="min-h-[54px] bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">300</button>
+                        <button type="button" onclick="setAdvanceInput(500)" class="min-h-[54px] bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">500</button>
+                        <button type="button" onclick="setAdvanceInput(1000)" class="min-h-[54px] col-span-2 bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 active:scale-95 text-orange-800 dark:text-orange-200 border-2 border-orange-200 dark:border-orange-800 rounded-2xl text-xl font-bold transition">1,000 บาท</button>
                     </div>
                 </div>
 
                 <!-- Big Number Input -->
                 <div>
-                    <label class="block text-sm font-semibold text-gray-600 mb-1.5">หรือพิมพ์จำนวนเงินเอง (บาท):</label>
+                    <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-1.5">หรือพิมพ์จำนวนเงินเอง (บาท):</label>
                     <input type="number" id="advanceAmountInput" min="0" inputmode="numeric" placeholder="0"
-                        class="w-full text-center text-3xl font-bold py-3 px-4 rounded-2xl border-2 border-gray-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-500/20 outline-none text-orange-700">
+                        class="w-full text-center text-3xl font-bold py-3 px-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-orange-500 outline-none text-orange-600 dark:text-orange-400">
                 </div>
 
                 <!-- Action Buttons -->
                 <div class="grid grid-cols-2 gap-3 pt-1">
-                    <button type="button" onclick="clearAdvanceAmount()" 
-                        class="min-h-[56px] bg-gray-100 hover:bg-gray-200 active:scale-95 text-gray-700 font-bold text-lg rounded-2xl transition">
+                    <button type="button" onclick="clearAdvanceAmount()"
+                        class="min-h-[56px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-lg rounded-2xl transition">
                         ล้างยอดเบิก
                     </button>
-                    <button type="button" onclick="saveAdvanceFromModal()" 
+                    <button type="button" onclick="saveAdvanceFromModal()"
                         class="min-h-[56px] bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-lg rounded-2xl shadow-md transition">
                         บันทึก
                     </button>
@@ -389,9 +417,9 @@
         </div>
     </div>
 
-    <!-- Modal: Simple Add Worker (2 fields only) -->
-    <div id="addWorkerModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+    <!-- Modal: Add Worker -->
+    <div id="addWorkerModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="bg-brand-700 text-white px-6 py-4 flex items-center justify-between">
                 <h3 class="text-xl font-bold flex items-center gap-2">
                     <i data-lucide="user-plus" class="w-6 h-6"></i>
@@ -403,17 +431,17 @@
             </div>
             <form onsubmit="handleAddWorker(event)" class="p-6 space-y-5">
                 <div>
-                    <label class="block text-base font-bold text-gray-800 mb-1.5">ชื่อเล่น หรือ ชื่อคนงาน</label>
+                    <label class="block text-base font-bold text-slate-800 dark:text-slate-200 mb-1.5">ชื่อเล่น หรือ ชื่อคนงาน</label>
                     <input type="text" id="newWorkerName" required placeholder="เช่น ลุงสมชาย, น้องบอย"
-                        class="w-full text-xl py-3.5 px-4 rounded-2xl border-2 border-gray-300 focus:border-brand-500 outline-none">
+                        class="w-full text-xl py-3.5 px-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-brand-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-base font-bold text-gray-800 mb-1.5">ค่าแรงต่อวัน (บาท)</label>
+                    <label class="block text-base font-bold text-slate-800 dark:text-slate-200 mb-1.5">ค่าแรงต่อวัน (บาท)</label>
                     <input type="number" id="newWorkerWage" required min="0" inputmode="numeric" placeholder="เช่น 400"
-                        class="w-full text-xl py-3.5 px-4 rounded-2xl border-2 border-gray-300 focus:border-brand-500 outline-none">
+                        class="w-full text-xl py-3.5 px-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-brand-500 outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-3 pt-2">
-                    <button type="button" onclick="closeModal('addWorkerModal')" class="min-h-[56px] bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-lg rounded-2xl">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('addWorkerModal')" class="min-h-[56px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-lg rounded-2xl">ยกเลิก</button>
                     <button type="submit" class="min-h-[56px] bg-brand-600 hover:bg-brand-700 text-white font-bold text-lg rounded-2xl shadow-md">บันทึกคนงาน</button>
                 </div>
             </form>
@@ -421,20 +449,20 @@
     </div>
 
     <!-- Modal: Quick Edit Cell (From Summary Table Click) -->
-    <div id="quickEditModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50">
+    <div id="quickEditModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800">
                 <div>
-                    <h3 class="font-bold text-gray-900 text-lg" id="quickEditTitle">แก้ไขข้อมูล</h3>
-                    <p class="text-xs text-gray-500" id="quickEditSubtitle"></p>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-lg" id="quickEditTitle">แก้ไขข้อมูล</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" id="quickEditSubtitle"></p>
                 </div>
-                <button onclick="closeModal('quickEditModal')" class="p-1.5 rounded-lg hover:bg-gray-200 text-gray-500">
+                <button onclick="closeModal('quickEditModal')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">สถานะการทำงาน</label>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">สถานะการทำงาน</label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" id="qeStatus1" onclick="setQuickEditStatus(1)" class="py-2.5 rounded-xl border font-bold text-sm transition">✓ มา</button>
                         <button type="button" id="qeStatus05" onclick="setQuickEditStatus(0.5)" class="py-2.5 rounded-xl border font-bold text-sm transition">½ ครึ่งวัน</button>
@@ -443,20 +471,20 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">ค่าล่วงเวลา OT (฿)</label>
-                        <input type="number" id="qeOtInput" min="0" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-base outline-none focus:border-brand-500">
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">ค่าล่วงเวลา OT (฿)</label>
+                        <input type="number" id="qeOtInput" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base outline-none focus:border-brand-500">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-orange-600 mb-1">เบิกล่วงหน้า (฿)</label>
-                        <input type="number" id="qeAdvanceInput" min="0" class="w-full px-3 py-2 rounded-xl border border-orange-300 text-base outline-none focus:border-orange-500">
+                        <label class="block text-sm font-semibold text-orange-600 dark:text-orange-400 mb-1">เบิกล่วงหน้า (฿)</label>
+                        <input type="number" id="qeAdvanceInput" min="0" class="w-full px-3 py-2 rounded-xl border border-orange-300 dark:border-orange-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base outline-none focus:border-orange-500">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">หมายเหตุ</label>
-                    <input type="text" id="qeNoteInput" placeholder="เช่น ค่าน้ำมัน, OT ดึก" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm outline-none focus:border-brand-500">
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">หมายเหตุ</label>
+                    <input type="text" id="qeNoteInput" placeholder="เช่น ค่าน้ำมัน, OT ดึก" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:border-brand-500">
                 </div>
                 <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeModal('quickEditModal')" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-medium">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('quickEditModal')" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-medium">ยกเลิก</button>
                     <button type="button" onclick="saveQuickEdit()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-bold shadow-sm">บันทึกการแก้ไข</button>
                 </div>
             </div>
@@ -464,23 +492,23 @@
     </div>
 
     <!-- Modal: Manage Workers (Edit / Delete) -->
-    <div id="manageWorkersModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50">
-                <h3 class="font-bold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="users" class="w-5 h-5 text-brand-600"></i>
+    <div id="manageWorkersModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800">
+                <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
                     จัดการรายชื่อและค่าแรงคนงาน
                 </h3>
-                <button onclick="closeModal('manageWorkersModal')" class="p-1.5 rounded-lg hover:bg-gray-200 text-gray-500">
+                <button onclick="closeModal('manageWorkersModal')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="p-4 overflow-y-auto flex-1 space-y-3" id="manageWorkersList"></div>
-            <div class="px-5 py-3 border-t border-gray-100 bg-gray-50 flex justify-between items-center">
-                <button onclick="closeModal('manageWorkersModal'); openAddWorkerModal();" class="text-sm font-bold text-brand-700 hover:underline flex items-center gap-1">
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 flex justify-between items-center">
+                <button onclick="closeModal('manageWorkersModal'); openAddWorkerModal();" class="text-sm font-bold text-brand-700 dark:text-brand-400 hover:underline flex items-center gap-1">
                     <i data-lucide="plus" class="w-4 h-4"></i> เพิ่มคนงานใหม่
                 </button>
-                <button onclick="closeModal('manageWorkersModal')" class="px-5 py-2 bg-gray-800 text-white rounded-xl text-sm font-medium hover:bg-gray-900">
+                <button onclick="closeModal('manageWorkersModal')" class="px-5 py-2 bg-slate-800 dark:bg-slate-700 text-white rounded-xl text-sm font-medium hover:bg-slate-900 dark:hover:bg-slate-600">
                     ปิดหน้าต่าง
                 </button>
             </div>
@@ -488,13 +516,13 @@
     </div>
 
     <!-- Modal: Confirm Reset Billing Cycle -->
-    <div id="resetCycleModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden p-6 text-center">
-            <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+    <div id="resetCycleModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-xl overflow-hidden p-6 text-center border border-slate-200 dark:border-slate-800">
+            <div class="w-14 h-14 bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i data-lucide="alert-triangle" class="w-7 h-7"></i>
             </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">ยืนยันการล้างรอบบิล?</h3>
-            <p class="text-sm text-gray-500 mb-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">ยืนยันการล้างรอบบิล?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
                 เลือกรูปแบบการล้างข้อมูลเมื่อจ่ายเงินครบงวดแล้ว
             </p>
             <div class="space-y-2.5">
@@ -504,7 +532,7 @@
                 <button onclick="executeResetAll()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-medium transition">
                     ล้างข้อมูลทั้งหมด (รวมรายชื่อคนงาน)
                 </button>
-                <button onclick="closeModal('resetCycleModal')" class="w-full py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-medium transition">
+                <button onclick="closeModal('resetCycleModal')" class="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-medium transition">
                     ยกเลิก
                 </button>
             </div>
@@ -512,12 +540,12 @@
     </div>
 
     <!-- Modal: Confirm Delete Worker -->
-    <div id="deleteWorkerModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl p-6 text-center">
-            <h3 class="text-lg font-bold text-gray-900 mb-2">ลบรายชื่อคนงาน?</h3>
-            <p class="text-sm text-gray-500 mb-5" id="deleteWorkerText"></p>
+    <div id="deleteWorkerModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full shadow-xl p-6 text-center border border-slate-200 dark:border-slate-800">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">ลบรายชื่อคนงาน?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" id="deleteWorkerText"></p>
             <div class="flex gap-2">
-                <button onclick="closeModal('deleteWorkerModal')" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-medium">ยกเลิก</button>
+                <button onclick="closeModal('deleteWorkerModal')" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-medium">ยกเลิก</button>
                 <button id="confirmDeleteWorkerBtn" class="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-medium">ยืนยันการลบ</button>
             </div>
         </div>
@@ -525,15 +553,48 @@
 
     <!-- Gentle Toast Notification -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-emerald-700 text-white px-6 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 text-lg font-bold whitespace-nowrap">
-            <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-200"></i>
+        <div class="bg-brand-700 text-white px-6 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 text-lg font-bold whitespace-nowrap border border-brand-500/40">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-100"></i>
             <span id="toastMessage">บันทึกแล้ว ✓</span>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // 1. State Management & LocalStorage
+        // 1. Theme Management (Default: Dark Mode)
+        // ==========================================
+        const STORAGE_KEY_THEME = 'worker_payroll_theme_v1';
+
+        function initTheme() {
+            const saved = localStorage.getItem(STORAGE_KEY_THEME);
+            const isDark = saved === null ? true : saved === 'dark';
+            applyTheme(isDark);
+        }
+
+        function toggleTheme() {
+            const currentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!currentlyDark);
+            localStorage.setItem(STORAGE_KEY_THEME, !currentlyDark ? 'dark' : 'light');
+        }
+
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (isDark) {
+                html.classList.add('dark');
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+                if (label) label.innerText = 'โหมดสว่าง';
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+                if (label) label.innerText = 'โหมดมืด';
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 2. State Management & LocalStorage
         // ==========================================
         const STORAGE_KEY_WORKERS = 'worker_payroll_workers_v2';
         const STORAGE_KEY_RECORDS = 'worker_payroll_records_v2';
@@ -549,8 +610,7 @@
         let workerIdToDelete = null;
 
         function getTodayStr() {
-            const d = new Date();
-            return toDateStr(d);
+            return toDateStr(new Date());
         }
 
         function toDateStr(d) {
@@ -585,7 +645,7 @@
                 workers = savedWorkers ? JSON.parse(savedWorkers) : [];
                 records = savedRecords ? JSON.parse(savedRecords) : {};
 
-                // Sample data on first visit so both Page 1 and Page 2 look alive immediately
+                // Seed 3 sample Thai workers on first visit
                 if (workers.length === 0 && Object.keys(records).length === 0) {
                     const today = new Date();
                     const d0 = toDateStr(today);
@@ -651,7 +711,7 @@
         }
 
         // ==========================================
-        // 2. Navigation Between Page 1 & Page 2
+        // 3. Navigation Between Page 1 & Page 2
         // ==========================================
         function switchPage(page) {
             currentPage = page;
@@ -660,23 +720,26 @@
             const bEasy = document.getElementById('tabBtnEasy');
             const bDetails = document.getElementById('tabBtnDetails');
 
+            const activeCls = "flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-base sm:text-lg font-bold transition-all active:scale-95 bg-white text-brand-800 dark:bg-brand-600 dark:text-white shadow-md";
+            const inactiveCls = "flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-base sm:text-lg font-bold transition-all active:scale-95 bg-brand-900/60 dark:bg-slate-800 text-brand-100 dark:text-slate-300 hover:bg-brand-900 dark:hover:bg-slate-700 border border-white/15";
+
             if (page === 'easy') {
                 pEasy.classList.remove('hidden');
                 pDetails.classList.add('hidden');
-                bEasy.className = "flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-white text-brand-800 shadow-md ring-2 ring-white";
-                bDetails.className = "flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-brand-900/60 text-brand-100 hover:bg-brand-900 border border-white/20";
+                bEasy.className = activeCls;
+                bDetails.className = inactiveCls;
             } else {
                 pEasy.classList.add('hidden');
                 pDetails.classList.remove('hidden');
-                bDetails.className = "flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-white text-brand-800 shadow-md ring-2 ring-white";
-                bEasy.className = "flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 rounded-2xl text-base sm:text-xl font-bold transition-all active:scale-95 bg-brand-900/60 text-brand-100 hover:bg-brand-900 border border-white/20";
+                bDetails.className = activeCls;
+                bEasy.className = inactiveCls;
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             renderAll();
         }
 
         // ==========================================
-        // 3. Date Range Utilities
+        // 4. Date Range Utilities
         // ==========================================
         function getDateRangeArray() {
             const filterType = document.getElementById('rangeFilterSelect').value;
@@ -719,7 +782,7 @@
                 customDiv.classList.remove('hidden');
                 if (!document.getElementById('filterStartDate').value) {
                     const now = new Date();
-                    document.getElementById('filterStartDate').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
+                    document.getElementById('filterStartDate').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
                     document.getElementById('filterEndDate').value = getTodayStr();
                 }
             } else {
@@ -729,7 +792,7 @@
         }
 
         // ==========================================
-        // 4. Render All
+        // 5. Render All
         // ==========================================
         function renderAll() {
             renderPageEasy();
@@ -740,11 +803,10 @@
             lucide.createIcons();
         }
 
-        // --- PAGE 1 RENDERER (Ultra-simple for seniors) ---
+        // --- PAGE 1 RENDERER (Senior-friendly) ---
         function renderPageEasy() {
             document.getElementById('easyDateFullThai').innerText = formatThaiDateFull(selectedDate);
 
-            // Show "กลับมาวันนี้" button if not viewing today
             const backBtn = document.getElementById('backToTodayContainer');
             if (selectedDate !== getTodayStr()) {
                 backBtn.classList.remove('hidden');
@@ -766,9 +828,9 @@
             const listEl = document.getElementById('easyWorkerList');
             if (workers.length === 0) {
                 listEl.innerHTML = `
-                    <div class="bg-white rounded-3xl p-10 text-center border-2 border-gray-200">
-                        <p class="text-xl font-bold text-gray-700">ยังไม่มีรายชื่อคนงาน</p>
-                        <p class="text-base text-gray-500 mt-1">กดปุ่ม "+ เพิ่มชื่อคนงานใหม่" ด้านล่างได้เลยครับ</p>
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border-2 border-slate-200 dark:border-slate-800">
+                        <p class="text-xl font-bold text-slate-700 dark:text-slate-200">ยังไม่มีรายชื่อคนงาน</p>
+                        <p class="text-base text-slate-500 dark:text-slate-400 mt-1">กดปุ่ม "+ เพิ่มคนงานใหม่" ด้านล่างได้เลยครับ</p>
                     </div>
                 `;
                 return;
@@ -779,55 +841,50 @@
                 const status = Number(r.status) || 0;
                 const adv = Number(r.advance) || 0;
 
-                // Card border highlight for quick visual scan
-                let cardBorder = 'border-gray-200';
+                let cardBorder = 'border-slate-200 dark:border-slate-800';
                 if (status === 1) cardBorder = 'border-emerald-500 ring-2 ring-emerald-500/20';
                 else if (status === 0.5) cardBorder = 'border-amber-500 ring-2 ring-amber-500/20';
 
-                // Advance button state
                 const advanceBtnHtml = adv > 0
-                    ? `<button type="button" onclick="openAdvanceModal('${w.id}')" 
+                    ? `<button type="button" onclick="openAdvanceModal('${w.id}')"
                         class="w-full min-h-[58px] bg-orange-500 hover:bg-orange-600 active:scale-95 text-white rounded-2xl text-lg sm:text-xl font-bold flex items-center justify-center gap-2 shadow-sm transition">
                         <i data-lucide="banknote" class="w-6 h-6"></i>
                         <span>เบิกไปแล้ว ${formatNumber(adv)} บาท (แตะแก้ไข)</span>
                     </button>`
-                    : `<button type="button" onclick="openAdvanceModal('${w.id}')" 
-                        class="w-full min-h-[58px] bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-800 border-2 border-orange-300 rounded-2xl text-lg sm:text-xl font-bold flex items-center justify-center gap-2 transition">
+                    : `<button type="button" onclick="openAdvanceModal('${w.id}')"
+                        class="w-full min-h-[58px] bg-orange-50 dark:bg-orange-950/50 hover:bg-orange-100 dark:hover:bg-orange-900/50 active:scale-95 text-orange-800 dark:text-orange-300 border-2 border-orange-300 dark:border-orange-700 rounded-2xl text-lg sm:text-xl font-bold flex items-center justify-center gap-2 transition">
                         <i data-lucide="plus-circle" class="w-6 h-6"></i>
                         <span>+ เบิกเงิน</span>
                     </button>`;
 
                 return `
-                <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 ${cardBorder} space-y-4 transition">
-                    <!-- Name & Daily Rate -->
+                <article class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border-2 ${cardBorder} space-y-4 transition">
                     <div class="flex items-baseline justify-between gap-2 px-1">
-                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">${escapeHtml(w.name)}</h2>
-                        <span class="text-base sm:text-lg font-semibold text-gray-600 shrink-0">ค่าแรง ${formatNumber(w.wage)} บ.</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${escapeHtml(w.name)}</h2>
+                        <span class="text-base sm:text-lg font-semibold text-slate-600 dark:text-slate-400 shrink-0">ค่าแรง ${formatNumber(w.wage)} บ.</span>
                     </div>
 
-                    <!-- 3 Huge Status Buttons -->
                     <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
                         <button type="button" onclick="updateRecord('${selectedDate}', '${w.id}', 'status', 1, 'บันทึกแล้ว ✓')"
                             class="min-h-[68px] sm:min-h-[76px] rounded-2xl text-lg sm:text-2xl font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2 transition active:scale-95
-                            ${status === 1 ? 'bg-emerald-600 text-white border-emerald-700 shadow-md' : 'bg-gray-50 text-gray-700 border-gray-300 hover:bg-emerald-50'}">
+                            ${status === 1 ? 'bg-emerald-600 text-white border-emerald-700 shadow-md' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'}">
                             <i data-lucide="check" class="w-7 h-7 stroke-[3]"></i>
                             <span>มา</span>
                         </button>
                         <button type="button" onclick="updateRecord('${selectedDate}', '${w.id}', 'status', 0.5, 'บันทึกแล้ว ✓')"
                             class="min-h-[68px] sm:min-h-[76px] rounded-2xl text-lg sm:text-2xl font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2 transition active:scale-95
-                            ${status === 0.5 ? 'bg-amber-500 text-white border-amber-600 shadow-md' : 'bg-gray-50 text-gray-700 border-gray-300 hover:bg-amber-50'}">
+                            ${status === 0.5 ? 'bg-amber-500 text-white border-amber-600 shadow-md' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40'}">
                             <span class="text-2xl leading-none font-bold">½</span>
                             <span>ครึ่งวัน</span>
                         </button>
                         <button type="button" onclick="updateRecord('${selectedDate}', '${w.id}', 'status', 0, 'บันทึกแล้ว ✓')"
                             class="min-h-[68px] sm:min-h-[76px] rounded-2xl text-lg sm:text-2xl font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2 transition active:scale-95
-                            ${status === 0 ? 'bg-red-600 text-white border-red-700 shadow-md' : 'bg-gray-50 text-gray-700 border-gray-300 hover:bg-red-50'}">
+                            ${status === 0 ? 'bg-red-600 text-white border-red-700 shadow-md' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/40'}">
                             <i data-lucide="x" class="w-7 h-7 stroke-[3]"></i>
                             <span>ไม่มา</span>
                         </button>
                     </div>
 
-                    <!-- Big Advance Money Button -->
                     ${advanceBtnHtml}
                 </article>
                 `;
@@ -836,9 +893,7 @@
 
         // --- PAGE 2 RENDERERS ---
         function renderDashboard(dates) {
-            let totalGross = 0;
-            let totalAdvance = 0;
-            let totalWorkDays = 0;
+            let totalGross = 0, totalAdvance = 0, totalWorkDays = 0;
 
             workers.forEach(w => {
                 dates.forEach(d => {
@@ -872,14 +927,14 @@
             const tfoot = document.getElementById('summaryTableFoot');
 
             let headHtml = `<tr>
-                <th class="py-3 px-4 sticky-col-header min-w-[140px]">ชื่อคนงาน</th>
+                <th class="py-3 px-4 sticky-col-header bg-slate-50 dark:bg-slate-800 min-w-[140px]">ชื่อคนงาน</th>
                 <th class="py-3 px-2.5 text-right min-w-[80px]">ค่าแรง</th>`;
 
             dates.forEach(d => {
                 const isSelected = d === selectedDate;
                 const dayNum = parseInt(d.split('-')[2]);
                 const shortLabel = formatThaiDateShort(d);
-                headHtml += `<th class="py-3 px-2 text-center min-w-[54px] ${isSelected ? 'bg-brand-100 text-brand-900' : ''}">
+                headHtml += `<th class="py-3 px-2 text-center min-w-[54px] ${isSelected ? 'bg-brand-100 dark:bg-brand-900/60 text-brand-900 dark:text-brand-100' : ''}">
                     <div class="text-[10px] font-normal opacity-75">${shortLabel.split(' ')[1]}</div>
                     <div class="text-xs font-bold">${dayNum}</div>
                 </th>`;
@@ -889,13 +944,13 @@
                 <th class="py-3 px-3 text-center min-w-[75px]">รวมวัน</th>
                 <th class="py-3 px-3 text-right min-w-[95px]">ค่าแรงรวม</th>
                 <th class="py-3 px-3 text-right min-w-[80px]">OT รวม</th>
-                <th class="py-3 px-3 text-right min-w-[90px] text-orange-600">เบิกรวม</th>
-                <th class="py-3 px-4 text-right min-w-[115px] text-brand-800">คงเหลือสุทธิ</th>
+                <th class="py-3 px-3 text-right min-w-[90px] text-orange-600 dark:text-orange-400">เบิกรวม</th>
+                <th class="py-3 px-4 text-right min-w-[115px] text-brand-800 dark:text-brand-300">คงเหลือสุทธิ</th>
             </tr>`;
             thead.innerHTML = headHtml;
 
             if (workers.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${dates.length + 7}" class="py-8 text-center text-gray-400">ยังไม่มีข้อมูลคนงาน</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${dates.length + 7}" class="py-8 text-center text-slate-400">ยังไม่มีข้อมูลคนงาน</td></tr>`;
                 tfoot.innerHTML = '';
                 return;
             }
@@ -919,14 +974,14 @@
                     wAdv += adv;
 
                     const statusBadge = s === 1
-                        ? '<span class="text-emerald-600 font-bold text-sm">✓</span>'
-                        : (s === 0.5 ? '<span class="text-amber-600 font-bold text-xs">½</span>' : '<span class="text-gray-300 text-xs">ข</span>');
-                    const otBadge = ot > 0 ? `<div class="text-[9px] text-emerald-700 font-semibold">+${ot}</div>` : '';
-                    const advBadge = adv > 0 ? `<div class="text-[10px] text-orange-600 font-bold">-${adv}</div>` : '';
+                        ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold text-sm">✓</span>'
+                        : (s === 0.5 ? '<span class="text-amber-600 dark:text-amber-400 font-bold text-xs">½</span>' : '<span class="text-slate-300 dark:text-slate-600 text-xs">ข</span>');
+                    const otBadge = ot > 0 ? `<div class="text-[9px] text-emerald-700 dark:text-emerald-300 font-semibold">+${ot}</div>` : '';
+                    const advBadge = adv > 0 ? `<div class="text-[10px] text-orange-600 dark:text-orange-400 font-bold">-${adv}</div>` : '';
 
                     const isSelected = d === selectedDate;
-                    rowCells += `<td onclick="openQuickEditModal('${d}', '${w.id}')" 
-                        class="py-2 px-1 text-center cursor-pointer hover:bg-brand-50 transition border-x border-gray-50 ${isSelected ? 'bg-brand-50/40' : ''}" title="คลิกเพื่อแก้ไข">
+                    rowCells += `<td onclick="openQuickEditModal('${d}', '${w.id}')"
+                        class="py-2 px-1 text-center cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-900/30 transition border-x border-slate-100 dark:border-slate-800/50 ${isSelected ? 'bg-brand-50/40 dark:bg-brand-950/30' : ''}" title="คลิกเพื่อแก้ไข">
                         <div class="leading-tight">${statusBadge}${otBadge}${advBadge}</div>
                     </td>`;
                 });
@@ -934,28 +989,28 @@
                 const wNet = (wWage + wOt) - wAdv;
                 grandDays += wDays; grandWage += wWage; grandOt += wOt; grandAdv += wAdv; grandNet += wNet;
 
-                bodyHtml += `<tr class="hover:bg-gray-50/80 transition">
-                    <td class="py-3 px-4 sticky-col font-semibold text-gray-800">${escapeHtml(w.name)}</td>
-                    <td class="py-3 px-2.5 text-right text-gray-500">${formatNumber(w.wage)}</td>
+                bodyHtml += `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3 px-4 sticky-col bg-white dark:bg-slate-900 font-semibold text-slate-900 dark:text-white">${escapeHtml(w.name)}</td>
+                    <td class="py-3 px-2.5 text-right text-slate-500 dark:text-slate-400">${formatNumber(w.wage)}</td>
                     ${rowCells}
-                    <td class="py-3 px-3 text-center font-semibold text-gray-700">${wDays}</td>
-                    <td class="py-3 px-3 text-right text-gray-800">${formatNumber(wWage)}</td>
-                    <td class="py-3 px-3 text-right text-emerald-700">${wOt > 0 ? formatNumber(wOt) : '-'}</td>
-                    <td class="py-3 px-3 text-right text-orange-600 font-medium">${wAdv > 0 ? formatNumber(wAdv) : '-'}</td>
-                    <td class="py-3 px-4 text-right font-bold ${wNet < 0 ? 'text-orange-600' : 'text-brand-700'}">${formatNumber(wNet)} ฿</td>
+                    <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-200">${wDays}</td>
+                    <td class="py-3 px-3 text-right text-slate-800 dark:text-slate-200">${formatNumber(wWage)}</td>
+                    <td class="py-3 px-3 text-right text-emerald-700 dark:text-emerald-400">${wOt > 0 ? formatNumber(wOt) : '-'}</td>
+                    <td class="py-3 px-3 text-right text-orange-600 dark:text-orange-400 font-medium">${wAdv > 0 ? formatNumber(wAdv) : '-'}</td>
+                    <td class="py-3 px-4 text-right font-bold ${wNet < 0 ? 'text-orange-600 dark:text-orange-400' : 'text-brand-700 dark:text-brand-300'}">${formatNumber(wNet)} ฿</td>
                 </tr>`;
             });
             tbody.innerHTML = bodyHtml;
 
             tfoot.innerHTML = `<tr>
-                <td class="py-3 px-4 sticky-col bg-brand-50 text-brand-900">รวมทั้งหมด</td>
-                <td class="py-3 px-2.5 text-right text-gray-400">-</td>
-                <td colspan="${dates.length}" class="py-3 px-3 text-center text-xs font-normal text-gray-500">รวม ${dates.length} วัน (${formatThaiDateShort(dates[0])} - ${formatThaiDateShort(dates[dates.length-1])})</td>
-                <td class="py-3 px-3 text-center text-brand-900">${grandDays}</td>
-                <td class="py-3 px-3 text-right text-brand-900">${formatNumber(grandWage)}</td>
-                <td class="py-3 px-3 text-right text-emerald-700">${formatNumber(grandOt)}</td>
-                <td class="py-3 px-3 text-right text-orange-600">${formatNumber(grandAdv)}</td>
-                <td class="py-3 px-4 text-right text-brand-800 text-base">${formatNumber(grandNet)} ฿</td>
+                <td class="py-3 px-4 sticky-col bg-brand-50 dark:bg-brand-950 text-brand-900 dark:text-brand-100">รวมทั้งหมด</td>
+                <td class="py-3 px-2.5 text-right text-slate-400">-</td>
+                <td colspan="${dates.length}" class="py-3 px-3 text-center text-xs font-normal text-slate-500 dark:text-slate-400">รวม ${dates.length} วัน (${formatThaiDateShort(dates[0])} - ${formatThaiDateShort(dates[dates.length - 1])})</td>
+                <td class="py-3 px-3 text-center text-brand-900 dark:text-brand-100">${grandDays}</td>
+                <td class="py-3 px-3 text-right text-brand-900 dark:text-brand-100">${formatNumber(grandWage)}</td>
+                <td class="py-3 px-3 text-right text-emerald-700 dark:text-emerald-400">${formatNumber(grandOt)}</td>
+                <td class="py-3 px-3 text-right text-orange-600 dark:text-orange-400">${formatNumber(grandAdv)}</td>
+                <td class="py-3 px-4 text-right text-brand-800 dark:text-brand-200 text-base">${formatNumber(grandNet)} ฿</td>
             </tr>`;
         }
 
@@ -963,37 +1018,39 @@
             document.getElementById('checkinDateInput').value = selectedDate;
             const container = document.getElementById('dailyDetailEditorList');
             if (workers.length === 0) {
-                container.innerHTML = `<div class="p-6 text-center text-gray-400 text-sm">ยังไม่มีรายชื่อคนงาน</div>`;
+                container.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">ยังไม่มีรายชื่อคนงาน</div>`;
                 return;
             }
             container.innerHTML = workers.map(w => {
                 const r = getRecord(selectedDate, w.id);
                 const statusLabel = Number(r.status) === 1 ? 'มาเต็มวัน' : (Number(r.status) === 0.5 ? 'ครึ่งวัน' : 'ไม่มา');
-                const statusColor = Number(r.status) === 1 ? 'text-emerald-700 bg-emerald-50' : (Number(r.status) === 0.5 ? 'text-amber-700 bg-amber-50' : 'text-gray-500 bg-gray-100');
+                const statusColor = Number(r.status) === 1
+                    ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60'
+                    : (Number(r.status) === 0.5 ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800');
                 return `
                 <div class="p-4 flex flex-col lg:flex-row lg:items-center gap-3">
                     <div class="lg:w-44 flex items-center justify-between lg:block">
-                        <div class="font-bold text-gray-800">${escapeHtml(w.name)}</div>
+                        <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(w.name)}</div>
                         <span class="inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full ${statusColor}">${statusLabel}</span>
                     </div>
                     <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
-                            <label class="block text-[11px] text-gray-500 mb-0.5">OT (บาท)</label>
+                            <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">OT (บาท)</label>
                             <input type="number" min="0" value="${Number(r.ot) || ''}" placeholder="0"
                                 onchange="updateRecord('${selectedDate}', '${w.id}', 'ot', Number(this.value) || 0, 'บันทึกแล้ว ✓')"
-                                class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand-500">
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:border-brand-500">
                         </div>
                         <div>
-                            <label class="block text-[11px] text-orange-600 mb-0.5">เบิกล่วงหน้า (บาท)</label>
+                            <label class="block text-[11px] text-orange-600 dark:text-orange-400 mb-0.5">เบิกล่วงหน้า (บาท)</label>
                             <input type="number" min="0" value="${Number(r.advance) || ''}" placeholder="0"
                                 onchange="updateRecord('${selectedDate}', '${w.id}', 'advance', Number(this.value) || 0, 'บันทึกแล้ว ✓')"
-                                class="w-full px-3 py-2 rounded-xl border border-orange-200 text-sm outline-none focus:border-orange-500">
+                                class="w-full px-3 py-2 rounded-xl border border-orange-300 dark:border-orange-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:border-orange-500">
                         </div>
                         <div>
-                            <label class="block text-[11px] text-gray-500 mb-0.5">หมายเหตุ</label>
+                            <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">หมายเหตุ</label>
                             <input type="text" value="${escapeHtml(r.note || '')}" placeholder="เช่น ค่าน้ำมัน"
                                 onchange="updateRecord('${selectedDate}', '${w.id}', 'note', this.value, 'บันทึกแล้ว ✓')"
-                                class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand-500">
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:border-brand-500">
                         </div>
                     </div>
                 </div>
@@ -1002,7 +1059,7 @@
         }
 
         // ==========================================
-        // 5. Actions & Modals
+        // 6. Actions & Modals
         // ==========================================
         function shiftCheckinDate(offset) {
             const [y, m, d] = selectedDate.split('-').map(Number);
@@ -1098,9 +1155,9 @@
 
         function updateQuickEditStatusButtons() {
             const s = quickEditContext.status;
-            document.getElementById('qeStatus1').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 1 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-gray-600 border-gray-200'}`;
-            document.getElementById('qeStatus05').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 0.5 ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-gray-600 border-gray-200'}`;
-            document.getElementById('qeStatus0').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 0 ? 'bg-red-600 text-white border-red-600' : 'bg-white text-gray-600 border-gray-200'}`;
+            document.getElementById('qeStatus1').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 1 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}`;
+            document.getElementById('qeStatus05').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 0.5 ? 'bg-amber-500 text-white border-amber-500' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}`;
+            document.getElementById('qeStatus0').className = `py-2.5 rounded-xl border font-bold text-sm transition ${s === 0 ? 'bg-red-600 text-white border-red-600' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}`;
         }
 
         function saveQuickEdit() {
@@ -1122,22 +1179,22 @@
         function openManageWorkersModal() {
             const list = document.getElementById('manageWorkersList');
             if (workers.length === 0) {
-                list.innerHTML = `<div class="text-center text-gray-400 py-6">ยังไม่มีรายชื่อคนงาน</div>`;
+                list.innerHTML = `<div class="text-center text-slate-400 py-6">ยังไม่มีรายชื่อคนงาน</div>`;
             } else {
                 list.innerHTML = workers.map(w => `
-                    <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                    <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                         <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input type="text" value="${escapeHtml(w.name)}" 
+                            <input type="text" value="${escapeHtml(w.name)}"
                                 onchange="updateWorker('${w.id}', 'name', this.value)"
-                                class="px-3 py-1.5 rounded-lg border border-gray-300 text-sm bg-white outline-none focus:border-brand-500">
+                                class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:border-brand-500">
                             <div class="relative">
-                                <input type="number" min="0" value="${w.wage}" 
+                                <input type="number" min="0" value="${w.wage}"
                                     onchange="updateWorker('${w.id}', 'wage', Number(this.value) || 0)"
-                                    class="w-full px-3 py-1.5 pr-12 rounded-lg border border-gray-300 text-sm bg-white outline-none focus:border-brand-500">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">฿/วัน</span>
+                                    class="w-full px-3 py-1.5 pr-12 rounded-lg border border-slate-300 dark:border-slate-600 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:border-brand-500">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">฿/วัน</span>
                             </div>
                         </div>
-                        <button onclick="promptDeleteWorker('${w.id}', '${escapeHtml(w.name)}')" class="p-2 text-red-500 hover:bg-red-100 rounded-lg transition">
+                        <button onclick="promptDeleteWorker('${w.id}', '${escapeHtml(w.name)}')" class="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-950/60 rounded-lg transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -1174,9 +1231,9 @@
         function copyLineSummary() {
             const dates = getDateRangeArray();
             if (workers.length === 0) return showToast('ไม่มีข้อมูลสำหรับคัดลอก');
-            const rangeLabel = `${formatThaiDateShort(dates[0])} - ${formatThaiDateShort(dates[dates.length-1])}`;
+            const rangeLabel = `${formatThaiDateShort(dates[0])} - ${formatThaiDateShort(dates[dates.length - 1])}`;
             let text = `📊 สรุปค่าแรงคนงาน (${rangeLabel})\n------------------------\n`;
-            let grandGross = 0, grandAdv = 0, grandNet = 0;
+            let grandNet = 0;
 
             workers.forEach(w => {
                 let wDays = 0, wGross = 0, wAdv = 0;
@@ -1187,7 +1244,7 @@
                     wAdv += Number(r.advance) || 0;
                 });
                 const wNet = wGross - wAdv;
-                grandGross += wGross; grandAdv += wAdv; grandNet += wNet;
+                grandNet += wNet;
                 text += `👷 ${w.name}\n   มา: ${wDays} วัน | ค่าแรง+OT: ${formatNumber(wGross)} ฿\n`;
                 if (wAdv > 0) text += `   หักเบิก: -${formatNumber(wAdv)} ฿\n`;
                 text += `   ✅ รับสุทธิ: ${formatNumber(wNet)} ฿\n`;
@@ -1210,7 +1267,7 @@
         function exportToCSV() {
             const dates = getDateRangeArray();
             if (workers.length === 0) return showToast('ไม่มีข้อมูลสำหรับส่งออก');
-            let csv = '\uFEFF';
+            let csv = '\uFEFF'; // UTF-8 BOM for Thai support in Excel
             const headers = ['ชื่อคนงาน', 'ค่าแรงต่อวัน', ...dates.map(d => formatThaiDateShort(d)), 'รวมวันทำงาน', 'ค่าแรงรวม', 'OT รวม', 'เบิกรวม', 'คงเหลือสุทธิ'];
             csv += headers.map(h => `"${h}"`).join(',') + '\n';
 
@@ -1236,7 +1293,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `สรุปค่าแรง_${dates[0]}_ถึง_${dates[dates.length-1]}.csv`;
+            a.download = `สรุปค่าแรง_${dates[0]}_ถึง_${dates[dates.length - 1]}.csv`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1263,11 +1320,21 @@
             return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
 
-        // Init
+        // Initialize App on Load
         window.onload = function() {
+            initTheme();
             loadData();
             renderAll();
         };
+    </script>
+
+    <!-- Service Worker Registration for PWA -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW reg failed:', err));
+        });
+      }
     </script>
 </body>
 </html>
